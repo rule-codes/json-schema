@@ -1,0 +1,71 @@
+extension JSON_Schema {
+
+    public indirect enum Keyword: Sendable, Hashable {
+
+        case schema(IETF.RFC.`3986`.URI)
+        case vocabulary([JSON_Schema.Vocabulary])
+        case id(IETF.RFC.`3986`.URI)
+        case anchor(String)
+        case dynamicAnchor(String)
+        case ref(IETF.RFC.`3986`.URI)
+        case dynamicRef(IETF.RFC.`3986`.URI)
+        case defs([JSON_Schema.Member])
+        case comment(String)
+
+        case allOf([JSON_Schema])
+        case anyOf([JSON_Schema])
+        case oneOf([JSON_Schema])
+        case not(JSON_Schema)
+        case `if`(JSON_Schema)
+        case then(JSON_Schema)
+        case `else`(JSON_Schema)
+        case dependentSchemas([JSON_Schema.Member])
+        case prefixItems([JSON_Schema])
+        case items(JSON_Schema)
+        case contains(JSON_Schema)
+        case properties([JSON_Schema.Member])
+        case patternProperties([JSON_Schema.Member])
+        case additionalProperties(JSON_Schema)
+        case propertyNames(JSON_Schema)
+
+        case unevaluatedItems(JSON_Schema)
+        case unevaluatedProperties(JSON_Schema)
+
+        case type(JSON_Schema.Kind.Choice)
+        case `enum`([IETF.RFC.`8259`.Value])
+        case const(IETF.RFC.`8259`.Value)
+        case multipleOf(IETF.RFC.`8259`.Number)
+        case maximum(IETF.RFC.`8259`.Number)
+        case exclusiveMaximum(IETF.RFC.`8259`.Number)
+        case minimum(IETF.RFC.`8259`.Number)
+        case exclusiveMinimum(IETF.RFC.`8259`.Number)
+        case maxLength(Cardinal)
+        case minLength(Cardinal)
+        case pattern(String)
+        case maxItems(Cardinal)
+        case minItems(Cardinal)
+        case uniqueItems(Bool)
+        case maxContains(Cardinal)
+        case minContains(Cardinal)
+        case maxProperties(Cardinal)
+        case minProperties(Cardinal)
+        case required([String])
+        case dependentRequired([JSON_Schema.Dependency])
+
+        case format(String)
+
+        case contentEncoding(String)
+        case contentMediaType(String)
+        case contentSchema(JSON_Schema)
+
+        case title(String)
+        case description(String)
+        case `default`(IETF.RFC.`8259`.Value)
+        case deprecated(Bool)
+        case readOnly(Bool)
+        case writeOnly(Bool)
+        case examples([IETF.RFC.`8259`.Value])
+
+        case other(name: String, value: IETF.RFC.`8259`.Value)
+    }
+}
