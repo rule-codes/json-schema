@@ -1,6 +1,6 @@
 extension JSON_Schema {
 
-    public enum Error: Swift.Error, Sendable, Hashable {
+    public enum Error: Swift.Error, Hashable {
 
         case schema(IETF.RFC.`8259`.Value)
 

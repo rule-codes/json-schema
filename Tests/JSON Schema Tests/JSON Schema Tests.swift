@@ -59,6 +59,22 @@ extension `JSON Schema Tests`.Test.Integration {
 extension `JSON Schema Tests`.Test.Unit {
 
     @Test
+    func `an anchor may continue with digits, hyphens and full stops`() throws {
+        let schema = try JSON_Schema(Fixture.parse(##"{"$anchor": "a1-b.c"}"##))
+        guard case .object(let object) = schema else {
+            Issue.record("Expected a schema object")
+            return
+        }
+        #expect(object.keywords == [.anchor("a1-b.c")])
+    }
+
+    @Test
+    func `dependent required names are written as they were read`() throws {
+        let text = ##"{"dependentRequired":{"card":["address","name"]}}"##
+        #expect(Fixture.text(try JSON_Schema(Fixture.parse(text)).value) == text)
+    }
+
+    @Test
     func `a boolean is a schema`() throws {
         #expect(try JSON_Schema(Fixture.parse("true")) == .boolean(true))
         #expect(try JSON_Schema(Fixture.parse("false")) == .boolean(false))

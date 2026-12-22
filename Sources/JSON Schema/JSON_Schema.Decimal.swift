@@ -25,7 +25,9 @@ extension JSON_Schema.Decimal {
             if byte == UInt8(ascii: ".") {
                 fraction = true
             } else if byte == UInt8(ascii: "e") || byte == UInt8(ascii: "E") {
-                exponent += Int(String(decoding: text[(index + 1)...], as: UTF8.self).replacing("+", with: "")) ?? 0
+                if let power = Int(String(decoding: text[(index + 1)...], as: UTF8.self).replacing("+", with: "")) {
+                    exponent += power
+                }
                 break
             } else {
                 digits.append(byte - UInt8(ascii: "0"))
