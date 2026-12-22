@@ -47,7 +47,7 @@ extension JSON_Schema.Registry {
     }
 
     mutating func register(_ schema: JSON_Schema, at uri: IETF.RFC.`3986`.URI) throws(JSON_Schema.Error) {
-        let base = IETF.RFC.`3986`.URI(unchecked: Self.absolute(uri))
+        let base = uri.value.contains("#") ? IETF.RFC.`3986`.URI(unchecked: Self.absolute(uri)) : uri
         resources[base.value] = JSON_Schema.Target(schema: schema, base: base)
         try walk(schema, base: base)
     }

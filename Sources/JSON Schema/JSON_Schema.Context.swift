@@ -30,7 +30,7 @@ extension JSON_Schema.Context {
     func entering(_ base: IETF.RFC.`3986`.URI) -> Self {
         var context = self
         context.base = base
-        if context.scope.last != base.value {
+        if (context.scope.last ?? JSON_Schema.Registry.root.value) != base.value {
             context.scope.append(base.value)
         }
         return context

@@ -11,7 +11,7 @@ extension JSON_Schema {
         try registry.register(self, at: JSON_Schema.Registry.root)
         let context = JSON_Schema.Context(
             base: JSON_Schema.Registry.root,
-            scope: [JSON_Schema.Registry.root.value],
+            scope: [],
             vocabularies: nil,
             instance: JSON_Schema.Location(),
             evaluation: JSON_Schema.Location()

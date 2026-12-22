@@ -136,7 +136,8 @@ extension JSON_Schema.Evaluator {
         else {
             return target
         }
-        for resource in context.scope where registry.dynamic.contains(resource + "#" + fragment) {
+        for resource in [JSON_Schema.Registry.root.value] + context.scope
+        where registry.dynamic.contains(resource + "#" + fragment) {
             if let outer = registry.anchors[resource + "#" + fragment] {
                 return outer
             }

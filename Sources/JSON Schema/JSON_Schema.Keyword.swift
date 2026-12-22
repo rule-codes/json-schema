@@ -1,6 +1,6 @@
 extension JSON_Schema {
 
-    public indirect enum Keyword: Sendable, Hashable {
+    public enum Keyword: Sendable, Hashable {
 
         case schema(IETF.RFC.`3986`.URI)
         case vocabulary([JSON_Schema.Vocabulary])
