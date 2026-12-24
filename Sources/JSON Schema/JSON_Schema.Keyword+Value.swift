@@ -78,10 +78,6 @@ extension JSON_Schema.Keyword {
     }
 
     private static func number(_ count: Cardinal) -> IETF.RFC.`8259`.Number {
-        if let integer = Int64(exactly: UInt(count)) {
-            return IETF.RFC.`8259`.Number(integer)
-        }
-        let unsigned = UInt64(UInt(count))
-        return IETF.RFC.`8259`.Number(unsigned, original: IETF.RFC.`8259`.Number.Original(utf8: String(unsigned)))
+        IETF.RFC.`8259`.Number(UInt(count))
     }
 }
