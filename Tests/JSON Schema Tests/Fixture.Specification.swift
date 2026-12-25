@@ -497,6 +497,49 @@ extension Fixture {
                 """##
         ),
         Fixture(
+            name: "Core example 9",
+            text: ##"""
+                {
+                    "$id": "https://example.com/foo",
+                    "items": {
+                        "$ref": "bar"
+                    }
+                }
+                """##
+        ),
+        Fixture(
+            name: "Core example 10",
+            text: ##"""
+                {
+                    "$id": "https://example.com/bar",
+                    "additionalProperties": { }
+                }
+                """##
+        ),
+        Fixture(
+            name: "Core example 11",
+            text: ##"""
+                {
+                  "$id": "https://example.com/polygon",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "$defs": {
+                    "point": {
+                      "type": "object",
+                      "properties": {
+                        "x": { "type": "number" },
+                        "y": { "type": "number" }
+                      },
+                      "additionalProperties": false,
+                      "required": [ "x", "y" ]
+                    }
+                  },
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/point" },
+                  "minItems": 3
+                }
+                """##
+        ),
+        Fixture(
             name: "Validation example 1",
             text: ##"""
                 {
